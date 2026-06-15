@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens for the whole app, exposed to Tailwind as theme values.
+ * Defining them here means utilities like `bg-surface`, `text-ink`,
+ * `rounded-tile`, `shadow-card`, and `animate-deal-in` are available
+ * everywhere, and the entire look can be retuned from this one file.
+ */
+@theme {
+  /* Surfaces */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f0f2f5;
+  --color-border: #e3e6eb;
+  --color-border-strong: #d2d7df;
+
+  /* Text */
+  --color-ink: #1c2430;
+  --color-ink-soft: #5b6470;
+  --color-ink-faint: #9098a4;
+
+  /* Accent + semantic */
+  --color-accent: #4f46e5;
+  --color-accent-strong: #6366f1;
+  --color-accent-soft: #eef0fe;
+  --color-win: #16a34a;
+  --color-win-soft: #e7f6ed;
+  --color-lose: #dc2626;
+  --color-lose-soft: #fdeaea;
+  --color-warn: #d97706;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-tile: 14px;
+  --radius-card: 22px;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 2px rgba(20, 28, 40, 0.06), 0 1px 3px rgba(20, 28, 40, 0.04);
+  --shadow-card: 0 4px 16px rgba(20, 28, 40, 0.08);
+  --shadow-float: 0 12px 40px rgba(20, 28, 40, 0.14);
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --animate-deal-in: deal-in 360ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-banner-in: banner-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-risk-pulse: risk-pulse 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  --animate-slide-in: slide-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-pop: pop 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-fade-up: fade-up 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-fade-in: fade-in 320ms ease both;
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-4deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes risk-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warn) 35%, transparent), var(--shadow-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-warn) 18%, transparent), var(--shadow-soft);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Base layer ---------------------------------------------------------- */
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: radial-gradient(1200px 600px at 50% -10%, #eef1f6 0%, var(--color-bg) 60%) fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
