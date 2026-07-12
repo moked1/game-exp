@@ -39,6 +39,10 @@ export function GameOverScreen({ state, leaderboard, onPlayAgain, onHome }: Game
 
   const showForm = eligible && !saved;
 
+  const leave = (action: () => void) => {
+    if (!showForm || window.confirm('Your score has not been saved. Leave anyway?')) action();
+  };
+
   return (
     <main className="max-w-[520px] mx-auto px-6 pt-16 pb-12 flex flex-col gap-8 animate-fade-up">
       <div className="flex flex-col items-center text-center gap-[18px] px-8 py-10 bg-surface border border-border rounded-card shadow-card">
@@ -87,14 +91,14 @@ export function GameOverScreen({ state, leaderboard, onPlayAgain, onHome }: Game
         <div className="flex gap-3 w-full mt-1">
           <button
             type="button"
-            onClick={onHome}
+            onClick={() => leave(onHome)}
             className="flex-1 px-5 py-3.5 text-[15px] font-bold rounded-tile text-ink-soft bg-surface border border-border transition-colors duration-200 ease-smooth hover:bg-surface-sunken"
           >
             Home
           </button>
           <button
             type="button"
-            onClick={onPlayAgain}
+            onClick={() => leave(onPlayAgain)}
             className="flex-1 px-5 py-3.5 text-[15px] font-bold rounded-tile text-white bg-linear-to-b from-accent-strong to-accent shadow-soft transition-[transform,filter] duration-200 ease-smooth hover:-translate-y-0.5 hover:brightness-105"
           >
             Play again

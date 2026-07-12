@@ -19,6 +19,10 @@ export default function App() {
   const { state, newGame, bet, quit } = useGame();
   const leaderboard = useLeaderboard();
 
+  const confirmQuit = () => {
+    if (window.confirm('Exit this game? The run and its score will be lost.')) quit();
+  };
+
   if (!state) {
     return <LandingScreen scores={leaderboard.scores} onNewGame={newGame} />;
   }
@@ -29,5 +33,5 @@ export default function App() {
     );
   }
 
-  return <GameScreen state={state} onBet={bet} onQuit={quit} />;
+  return <GameScreen state={state} onBet={bet} onQuit={confirmQuit} />;
 }
