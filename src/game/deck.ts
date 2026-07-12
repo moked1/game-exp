@@ -78,12 +78,12 @@ export interface DrawResult {
 }
 
 /**
- * Draw `count` tiles, reshuffling the discard pile in when the draw pile runs
- * dry. Each time the pile empties we bump the exhaustion counter; once it hits
- * the configured maximum we stop and signal game over instead of reshuffling.
+ * Draw `count` tiles, reshuffling when the draw pile runs dry. Each time the
+ * pile empties we bump the exhaustion counter; once it hits the configured
+ * maximum we stop and signal game over instead of reshuffling.
  *
- * Reshuffle rule (from the brief): add a fresh deck, combine it with the
- * discard pile, shuffle, and keep drawing.
+ * Reshuffle rule: the discard pile is shuffled into a fresh draw pile, so the
+ * tile pool stays at one deck (136 tiles, max 4 copies of a tile) all game.
  */
 export function drawTiles(
   count: number,
@@ -111,7 +111,7 @@ export function drawTiles(
         };
       }
 
-      drawPile = shuffle([...buildDeck(), ...discardPile], rng);
+      drawPile = shuffle(discardPile, rng);
       discardPile = [];
     }
 

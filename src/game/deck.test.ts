@@ -78,14 +78,16 @@ describe('drawTiles', () => {
     expect(result.exhausted).toBe(false);
   });
 
-  it('reshuffles the discard pile in when the draw pile empties', () => {
-    const discard = [numberTile(5), numberTile(6)];
+  it('recycles the discard pile into a fresh draw pile when the draw pile empties', () => {
+    const discard = [numberTile(5), numberTile(6), numberTile(7)];
     const result = drawTiles(1, [], discard, 0, seededRng(3));
     expect(result.exhaustions).toBe(1);
     expect(result.exhausted).toBe(false);
-    // Fresh deck + the 2 discards, minus the 1 we drew.
-    expect(result.drawPile.length).toBe(DECK_SIZE + discard.length - 1);
+    // The pool never grows: the new draw pile is the shuffled discard, minus the draw.
+    expect(result.drawPile.length).toBe(discard.length - 1);
     expect(result.discardPile).toHaveLength(0);
+    const ids = new Set(discard.map((t) => t.id));
+    expect([...result.tiles, ...result.drawPile].every((t) => ids.has(t.id))).toBe(true);
   });
 
   it('signals game over on the final allowed exhaustion', () => {
