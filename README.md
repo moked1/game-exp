@@ -22,7 +22,8 @@ the game easy to extend.
   - Guess wrong → **lose** the round.
   - Exact tie → **push** (nothing changes).
 - The **History** strip keeps the previous hands and how each one resolved.
-- **Exit** returns you to the landing page at any time.
+- **Exit** returns you to the landing page at any time (it asks first — leaving
+  abandons the run). Refreshing mid-game resumes where you left off.
 
 ### Tile values
 
@@ -31,9 +32,9 @@ the game easy to extend.
 | Number tiles (1–9) | Their face value — never changes. |
 | Dragons & Winds (honor tiles) | Start at **5**. |
 
-**Dynamic scaling:** every time an honor tile appears in a *winning* hand its
-value goes up by 1; in a *losing* hand it goes down by 1. The change is tracked
-per honor type (e.g. every Red Dragon shares one value), so the board shifts as
+**Dynamic scaling:** when a bet resolves, every honor tile in the hand you bet
+on goes up by 1 on a win and down by 1 on a loss. The change is tracked per
+honor type (e.g. every Red Dragon shares one value), so the board shifts as
 you play.
 
 ### How the game ends
@@ -41,14 +42,16 @@ you play.
 - Any honor tile's value reaches **0** or **10**, or
 - The draw pile runs out for the **3rd** time.
 
-When the draw pile empties (1st and 2nd time) a fresh deck is combined with the
-discard pile and shuffled into a new draw pile. The third time ends the game.
+When the draw pile empties (1st and 2nd time) the discard pile is shuffled into
+a fresh draw pile, so the pool stays at one 136-tile deck — never more than 4
+copies of a tile in play. The third time ends the game.
 
 ### Scoring
 
 A correct bet adds the revealed hand's total to your score, so bigger swings —
 and inflated honor tiles — are worth more. The top 5 scores are kept on a local
-leaderboard.
+leaderboard; tied scores share a rank, and the earlier score keeps the higher
+spot.
 
 ---
 
@@ -119,17 +122,18 @@ npm test         # run the unit tests
 
 ---
 
-## Design notes & rule interpretations
+## Assumptions & rule interpretations
 
-The brief leaves a few details open. The choices I made (all easy to change in
-`config.ts` / `engine.ts`):
+The brief leaves a few details open. These are the assumptions I made (all easy
+to change in `config.ts` / `engine.ts`):
 
 - **Hand size is 3 tiles.** The brief refers to a hand's *tiles* and *total*, so
   a hand is several tiles summed. Configurable.
 - **A "deck"** is the standard 136-tile set: three number suits (1–9 ×4) plus
   four Winds and three Dragons (×4 each). No flowers/seasons.
-- **Honor scaling applies to the revealed hand.** When a bet resolves, the newly
-  revealed hand is the winning or losing hand, so its honor tiles scale.
+- **Honor scaling applies to the hand you bet on.** The round belongs to the
+  hand on the table when the bet is placed, so that hand's honor tiles scale
+  (and can end the game) — the newly revealed hand is next round's table.
 - **Ties are a push** — neither a win nor a loss, so no scaling and no points.
 - **Score** is the sum of the totals of the hands you bet correctly on.
 
