@@ -9,6 +9,7 @@ import App from './App';
 describe('App flow', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
   it('starts on the landing page', () => {
