@@ -36,14 +36,16 @@ function writeStorage(entries: ScoreEntry[]): void {
   }
 }
 
-/** Sort high-to-low and keep only the top entries. */
+/** Sort high-to-low — ties go to whoever scored first — and keep the top entries. */
 function rank(entries: ScoreEntry[]): ScoreEntry[] {
-  return [...entries].sort((a, b) => b.score - a.score).slice(0, MAX_ENTRIES);
+  return [...entries]
+    .sort((a, b) => b.score - a.score || a.date.localeCompare(b.date))
+    .slice(0, MAX_ENTRIES);
 }
 
 export interface UseLeaderboard {
   scores: ScoreEntry[];
-  /** True if `score` would earn a spot on the board. */
+  /** True if `score` would earn a spot — a tie doesn't bump the earlier holder. */
   qualifies: (score: number) => boolean;
   /** Add a score and persist the new top-5. */
   submit: (name: string, score: number) => void;
