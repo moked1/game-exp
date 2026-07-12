@@ -55,7 +55,7 @@ export function GameScreen({ state, onBet, onQuit }: GameScreenProps) {
   const total = handTotal(state.current.tiles, state.honorValues);
 
   return (
-    <main className="max-w-[1040px] mx-auto px-6 pt-6 pb-12 flex flex-col gap-6 animate-fade-in">
+    <main className="max-w-[1040px] mx-auto px-4 min-[480px]:px-6 pt-6 pb-12 flex flex-col gap-6 animate-fade-in">
       <header className="flex items-center justify-between">
         <button
           type="button"
@@ -71,17 +71,17 @@ export function GameScreen({ state, onBet, onQuit }: GameScreenProps) {
       </header>
 
       <div className="grid grid-cols-1 min-[860px]:grid-cols-[1fr_300px] gap-6 items-start">
-        <section className="flex flex-col items-center gap-7 px-6 py-9 bg-surface border border-border rounded-card shadow-card">
+        <section className="flex flex-col items-center gap-7 px-4 py-8 min-[480px]:px-6 min-[480px]:py-9 bg-surface border border-border rounded-card shadow-card">
           <Hand hand={state.current} total={total} honorValues={state.honorValues} />
           <BetControls onBet={handleBet} disabled={locked} />
+        </section>
+
+        <aside className="w-full max-w-[420px] mx-auto min-[860px]:max-w-none flex flex-col gap-6 min-[860px]:sticky min-[860px]:top-6">
           <PileCounter
             drawCount={state.drawPile.length}
             discardCount={state.discardPile.length}
             exhaustions={state.drawPileExhaustions}
           />
-        </section>
-
-        <aside className="min-[860px]:sticky min-[860px]:top-6">
           <ValuesPanel honorValues={state.honorValues} />
         </aside>
       </div>
