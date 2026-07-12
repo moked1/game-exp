@@ -61,8 +61,8 @@ export interface HistoryEntry {
   round: number;
   tiles: RenderedTile[]; // values captured as they were displayed
   total: number;
-  bet: Bet | null;
-  outcome: Outcome | null;
+  bet: Bet;
+  outcome: Outcome;
 }
 
 export interface GameState {

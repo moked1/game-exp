@@ -41,13 +41,11 @@ export function HistoryStrip({ history }: HistoryStripProps) {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-base font-extrabold text-ink">{entry.total}</span>
-                {entry.outcome && (
-                  <span
-                    className={`text-[10px] font-bold uppercase tracking-[0.04em] px-[7px] py-0.5 rounded-full ${OUTCOME_STYLE[entry.outcome]}`}
-                  >
-                    {OUTCOME_MARK[entry.outcome]}
-                  </span>
-                )}
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-[0.04em] px-[7px] py-0.5 rounded-full ${OUTCOME_STYLE[entry.outcome]}`}
+                >
+                  {OUTCOME_MARK[entry.outcome]}
+                </span>
               </div>
             </li>
           ))}

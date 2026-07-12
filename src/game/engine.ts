@@ -47,17 +47,17 @@ function resolveOutcome(bet: Bet, currentTotal: number, nextTotal: number): Outc
   return betHigher === wentHigher ? 'win' : 'lose';
 }
 
-/** Apply the win/lose scaling to honor tiles in the revealed hand. */
+/** Apply the win/lose scaling to honor tiles in the hand the bet was placed on. */
 function applyHonorScaling(
   honorValues: HonorValues,
-  revealedTiles: Tile[],
+  betTiles: Tile[],
   outcome: Outcome,
 ): HonorValues {
   if (outcome === 'push') return honorValues;
 
   const delta = outcome === 'win' ? 1 : -1;
   const next = { ...honorValues };
-  for (const tile of revealedTiles) {
+  for (const tile of betTiles) {
     if (tile.kind === 'honor') next[tile.honor] += delta;
   }
   return next;
@@ -76,8 +76,8 @@ function tileBoundReason(honorValues: HonorValues): GameOverReason | null {
  * Resolve one bet:
  *  1. Draw the next hand (reshuffling if needed).
  *  2. Compare totals to decide win / lose / push.
- *  3. Scale the honor tiles in the revealed hand.
- *  4. Retire the old hand into history + the discard pile.
+ *  3. Scale the honor tiles in the hand the bet was placed on.
+ *  4. Retire that hand into history (with its result) + the discard pile.
  *  5. Check every game-over condition.
  */
 export function placeBet(state: GameState, bet: Bet, rng: () => number = Math.random): GameState {
@@ -119,11 +119,11 @@ export function placeBet(state: GameState, bet: Bet, rng: () => number = Math.ra
       value: tileValue(tile, honorValuesAtBet),
     })),
     total: currentTotal,
-    bet: state.current.bet,
-    outcome: state.current.outcome,
+    bet,
+    outcome,
   };
 
-  const honorValues = applyHonorScaling(honorValuesAtBet, revealed, outcome);
+  const honorValues = applyHonorScaling(honorValuesAtBet, state.current.tiles, outcome);
   const score = outcome === 'win' ? state.score + GAME_CONFIG.scoreForWin(nextTotal) : state.score;
 
   const nextState: GameState = {
